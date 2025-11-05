@@ -50,6 +50,8 @@ def flag_server_load(servers, usages, high_load_threshold):
             normal_load_servers.append(servers[i])
     return high_load_servers, normal_load_servers
 def analyze_server_health(servers, usages, server_to_update, idle_threshold, high_load_threshold):
+    servers = servers[:]
+    usages = usages[:]
     server_id, new_usage = server_to_update
     updating = update_cpu_usage(servers, usages, server_id, new_usage)
     print(f"Servers to update:{updating}")
